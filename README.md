@@ -29,6 +29,7 @@ download shares for open-weight models grew from X% (2023) to Y% (2025).
 | LLMCalculator price timeline | Early 2023–2024 price history (CC BY 4.0) | https://llmcalculator.net/llm-pricing-history |
 | Stanford HAI AI Index 2026 | Adoption %, investment, download shares | https://hai.stanford.edu/ai-index/2026-ai-index-report |
 | Hugging Face Hub API | Model metadata, downloads, release dates | https://huggingface.co/docs/hub/en/api |
+| Weekly download time series| Data Provenance Initiative / Economies of Open Intelligence| https://arxiv.org/abs/2512.03073 (dataset linked from paper & HF Space)|
 
 ## Methodology & Caveats
 
