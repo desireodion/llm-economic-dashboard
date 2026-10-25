@@ -1,0 +1,45 @@
+[
+  {
+    "id": "deepseek/deepseek-v4-pro/standard/global/2026-08-23",
+    "provider": "deepseek",
+    "model": "deepseek-v4-pro",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.66,
+      "output": 1.98,
+      "cache_read": 0.022
+    },
+    "time_windows": [
+      {
+        "start": "01:00",
+        "end": "04:00",
+        "timezone": "UTC",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "rates": {
+          "input": 1.32,
+          "output": 3.96,
+          "cache_read": 0.044
+        }
+      },
+      {
+        "start": "06:00",
+        "end": "10:00",
+        "timezone": "UTC",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "rates": {
+          "input": 1.32,
+          "output": 3.96,
+          "cache_read": 0.044
+        }
+      }
+    ],
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+    "source_quote": "Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday (all other hours are off-peak). deepseek-v4-pro: input (cache hit) $0.022 off-peak / $0.044 peak, input (cache miss) $0.66 off-peak / $1.32 peak, output $1.98 off-peak / $3.96 peak.",
+    "notes": "Base rates are the off-peak truth; the two windows carry the peak rates, in force Monday through Friday only. DeepSeek publishes input as cache hit and cache miss: miss is recorded as input, hit as cache_read. Off-peak is 50 percent of peak across all three rates."
+  }
+]

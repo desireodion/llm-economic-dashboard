@@ -1,0 +1,76 @@
+[
+  {
+    "id": "openai/gpt-5.6-sol/standard/global/2026-08-23",
+    "provider": "openai",
+    "model": "gpt-5.6-sol",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read": 0.4
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://developers.openai.com/api/docs/pricing.md",
+    "source_quote": "gpt-5.6-sol | $4.00 | $0.40 | $20.00",
+    "notes": "OpenAI's pricing table labels the middle column Cached Input, recorded here as cache_read. No cache write price is published on this page."
+  },
+  {
+    "id": "openai/gpt-5.6-sol/batch/global/2026-08-23",
+    "provider": "openai",
+    "model": "gpt-5.6-sol",
+    "tier": "batch",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 2.0,
+      "output": 10.0,
+      "cache_read": 0.2
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://developers.openai.com/api/docs/pricing.md",
+    "source_quote": "Batch API Pricing (50% Standard): gpt-5.6-sol | $2.00 | $0.20 | $10.00"
+  },
+  {
+    "id": "openai/gpt-5.6-sol/flex/global/2026-08-23",
+    "provider": "openai",
+    "model": "gpt-5.6-sol",
+    "tier": "flex",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 2.0,
+      "output": 10.0,
+      "cache_read": 0.2
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://developers.openai.com/api/docs/pricing.md",
+    "source_quote": "Flex Pricing: Limited availability for newer models (gpt-5.6 series, gpt-5.5, gpt-5.4, gpt-5.2, gpt-5.1, gpt-5, gpt-5-mini, gpt-5-nano, o3, o4-mini) at batch rates.",
+    "notes": "The page prices Flex at batch rates rather than printing per-model Flex figures; the numbers here mirror the Batch row for this model, per the quoted sentence."
+  },
+  {
+    "id": "openai/gpt-5.6-sol/fast/global/2026-08-23",
+    "provider": "openai",
+    "model": "gpt-5.6-sol",
+    "tier": "fast",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 8.0,
+      "output": 40.0,
+      "cache_read": 0.8
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://developers.openai.com/api/docs/pricing.md",
+    "source_quote": "Fast Mode Pricing (200% Standard): gpt-5.6-sol | $8.00 | $0.80 | $40.00"
+  }
+]

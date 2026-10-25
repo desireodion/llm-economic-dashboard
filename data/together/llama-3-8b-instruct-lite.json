@@ -1,0 +1,21 @@
+[
+  {
+    "id": "together/llama-3-8b-instruct-lite/standard/global/2026-08-23",
+    "provider": "together",
+    "model": "llama-3-8b-instruct-lite",
+    "model_name": "Llama 3 8B Instruct Lite",
+    "developer": "meta",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.14,
+      "output": 0.14
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://www.together.ai/pricing",
+    "source_quote": "Llama 3 8B Instruct Lite: Input $0.14 per 1M tokens, Output $0.14 per 1M tokens (serverless inference)."
+  }
+]

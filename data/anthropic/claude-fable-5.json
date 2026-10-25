@@ -1,0 +1,43 @@
+[
+  {
+    "id": "anthropic/claude-fable-5/standard/global/2026-08-23",
+    "provider": "anthropic",
+    "model": "claude-fable-5",
+    "model_name": "Claude Fable 5",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 10.0,
+      "output": 50.0,
+      "cache_read": 1.0,
+      "cache_write": [
+        { "ttl": "5m", "rate": 12.5 },
+        { "ttl": "1h", "rate": 20.0 }
+      ]
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "source_quote": "Claude Fable 5 | $10 / MTok | $12.50 / MTok | $20 / MTok | $1 / MTok | $50 / MTok"
+  },
+  {
+    "id": "anthropic/claude-fable-5/batch/global/2026-08-23",
+    "provider": "anthropic",
+    "model": "claude-fable-5",
+    "model_name": "Claude Fable 5",
+    "tier": "batch",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 5.0,
+      "output": 25.0
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "source_quote": "Claude Fable 5 | $5 / MTok | $25 / MTok (Batch processing: 50% discount on both input and output tokens)"
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "mistral/mistral-medium-3.5/standard/global/2026-08-23",
+    "provider": "mistral",
+    "model": "mistral-medium-3.5",
+    "model_name": "Mistral Medium 3.5",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 1.5,
+      "output": 7.5
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://docs.mistral.ai/inference/pricing",
+    "source_quote": "Mistral Medium 3.5: Input $1.5, Output $7.5 (USD per 1M tokens).",
+    "notes": "Priced above Mistral Large 3 on the same page. That is what the page says; this dataset records it without interpretation."
+  }
+]

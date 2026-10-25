@@ -1,0 +1,25 @@
+Model,Provider,Launched,Launch input ($/1M tokens),Launch output ($/1M tokens),Today input ($/1M tokens),Today output ($/1M tokens),Price change
+Llama 4 Scout 17B,Meta,Apr 2025,0.11,0.34,0.11,0.34,flat
+Gemini 3.1 Pro,Google,Apr 2026,1.25,10.00,1.25,10.00,flat
+Gemini 2.0 Flash,Google,Dec 2024,0.15,0.60,retired,retired,—
+DeepSeek V3,DeepSeek,Dec 2024,0.27,1.10,retired,retired,—
+Gemini 1.5 Pro,Google,Feb 2024,3.50,10.50,1.25,5.00,-58%
+Mistral Large,Mistral,Feb 2024,8.00,24.00,2.00,6.00,-75%
+DeepSeek V4 Flash,DeepSeek,Feb 2026,0.07,0.27,0.07,0.27,flat
+Mistral Medium 3.5,Mistral,Jan 2026,0.40,2.00,0.40,2.00,flat
+Claude 2,Anthropic,Jul 2023,8.00,24.00,retired,retired,—
+Llama 2 70B (Replicate),Meta,Jul 2023,0.65,2.75,retired,retired,—
+GPT-4o mini,OpenAI,Jul 2024,0.15,0.60,0.15,0.60,flat
+Llama 3.1 70B (Groq),Meta,Jul 2024,0.59,0.79,0.59,0.79,flat
+Claude 3.5 Sonnet,Anthropic,Jun 2024,3.00,15.00,retired,retired,—
+Claude Opus 4.8,Anthropic,Jun 2026,5.00,25.00,5.00,25.00,flat
+GPT-3.5 Turbo,OpenAI,Mar 2023,2.00,2.00,0.50,1.50,-60%
+GPT-4 (8K),OpenAI,Mar 2023,30.00,60.00,retired,retired,—
+Claude 3 Opus,Anthropic,Mar 2024,15.00,75.00,retired,retired,—
+Gemini 2.5 Pro,Google,Mar 2025,1.25,10.00,1.25,10.00,flat
+GPT-5.5,OpenAI,Mar 2026,1.25,10.00,1.25,10.00,flat
+GPT-4o,OpenAI,May 2024,5.00,15.00,2.50,10.00,-41%
+DeepSeek V2,DeepSeek,May 2024,0.14,0.28,retired,retired,—
+GPT-4 Turbo,OpenAI,Nov 2023,10.00,30.00,retired,retired,—
+Mistral 7B,Mistral,Sep 2023,0.25,0.25,retired,retired,—
+Claude Sonnet 4.6,Anthropic,Sep 2025,3.00,15.00,3.00,15.00,flat

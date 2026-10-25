@@ -1,0 +1,31 @@
+[
+  {
+    "id": "alibaba/qwen3.6-flash/standard/intl-singapore/2026-08-23",
+    "provider": "alibaba",
+    "model": "qwen3.6-flash",
+    "tier": "standard",
+    "region": "intl-singapore",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.25,
+      "output": 1.5
+    },
+    "context_tiers": [
+      {
+        "over_input_tokens": 262144,
+        "inclusive": false,
+        "as_published": "256K<Token<=1M",
+        "rates": {
+          "input": 1.0,
+          "output": 4.0
+        }
+      }
+    ],
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "source_quote": "qwen3.6-flash (Singapore): 0<Token<=256K $0.25 / $1.5, 256K<Token<=1M $1 / $4. Batch: 50% discount available.",
+    "notes": "Threshold uses K = 1024 (262144); as_published preserves the printed 256K notation."
+  }
+]

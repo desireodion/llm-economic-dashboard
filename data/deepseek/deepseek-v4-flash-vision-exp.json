@@ -1,0 +1,45 @@
+[
+  {
+    "id": "deepseek/deepseek-v4-flash-vision-exp/standard/global/2026-08-23",
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash-vision-exp",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.22,
+      "output": 0.66,
+      "cache_read": 0.007
+    },
+    "time_windows": [
+      {
+        "start": "01:00",
+        "end": "04:00",
+        "timezone": "UTC",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "rates": {
+          "input": 0.44,
+          "output": 1.32,
+          "cache_read": 0.014
+        }
+      },
+      {
+        "start": "06:00",
+        "end": "10:00",
+        "timezone": "UTC",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "rates": {
+          "input": 0.44,
+          "output": 1.32,
+          "cache_read": 0.014
+        }
+      }
+    ],
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+    "source_quote": "deepseek-v4-flash-vision-exp: input (cache hit) $0.007 off-peak / $0.014 peak, input (cache miss) $0.22 off-peak / $0.44 peak, output $0.66 off-peak / $1.32 peak.",
+    "notes": "Priced identically to deepseek-v4-flash on the same page, same peak windows."
+  }
+]

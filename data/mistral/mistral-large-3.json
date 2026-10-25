@@ -1,0 +1,21 @@
+[
+  {
+    "id": "mistral/mistral-large-3/standard/global/2026-08-23",
+    "provider": "mistral",
+    "model": "mistral-large-3",
+    "model_name": "Mistral Large 3",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.5,
+      "output": 1.5
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://docs.mistral.ai/inference/pricing",
+    "source_quote": "Mistral Large 3: Input $0.5, Output $1.5 (USD per 1M tokens).",
+    "notes": "Also stated on https://mistral.ai/pricing as: Mistral Large costs $0.5 /M tokens in and $1.5 /M tokens out."
+  }
+]

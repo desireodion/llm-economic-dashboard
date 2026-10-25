@@ -1,0 +1,20 @@
+[
+  {
+    "id": "openai/gpt-5.4/standard/global/2026-08-23",
+    "provider": "openai",
+    "model": "gpt-5.4",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 2.5,
+      "output": 15.0,
+      "cache_read": 0.25
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://developers.openai.com/api/docs/pricing.md",
+    "source_quote": "gpt-5.4 | $2.50 | $0.25 | $15.00"
+  }
+]

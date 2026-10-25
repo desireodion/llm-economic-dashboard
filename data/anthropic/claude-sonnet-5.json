@@ -1,0 +1,44 @@
+[
+  {
+    "id": "anthropic/claude-sonnet-5/standard/global/2026-08-23",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5",
+    "model_name": "Claude Sonnet 5",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 2.0,
+      "output": 10.0,
+      "cache_read": 0.2,
+      "cache_write": [
+        { "ttl": "5m", "rate": 2.5 },
+        { "ttl": "1h", "rate": 4.0 }
+      ]
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "source_quote": "The $2/$10 per million input/output token pricing for Claude Sonnet 5, announced at launch as introductory pricing through August 31, 2026, is now the standard price. The previously scheduled increase to $3/$15 per million input/output tokens on September 1, 2026 will not occur.",
+    "notes": "A scheduled increase that was cancelled before taking effect: the page itself documents that the September 1, 2026 move to $3/$15 will not happen. Recorded here because a price that was announced and then withdrawn is exactly the kind of fact a current-prices page erases."
+  },
+  {
+    "id": "anthropic/claude-sonnet-5/batch/global/2026-08-23",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5",
+    "model_name": "Claude Sonnet 5",
+    "tier": "batch",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 1.0,
+      "output": 5.0
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "source_quote": "Claude Sonnet 5 | $1 / MTok | $5 / MTok (Batch processing: 50% discount on both input and output tokens)"
+  }
+]

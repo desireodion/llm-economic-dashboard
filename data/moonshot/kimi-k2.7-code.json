@@ -1,0 +1,21 @@
+[
+  {
+    "id": "moonshot/kimi-k2.7-code/standard/global/2026-08-23",
+    "provider": "moonshot",
+    "model": "kimi-k2.7-code",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.95,
+      "output": 4.0,
+      "cache_read": 0.19
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://platform.kimi.ai/docs/pricing/chat-k27-code",
+    "source_quote": "kimi-k2.7-code: Input (cache hit) $0.19 per 1M tokens, Input (cache miss) $0.95 per 1M tokens, Output $4.00 per 1M tokens.",
+    "notes": "Cache miss recorded as input, cache hit as cache_read. 262,144-token context window per the same page."
+  }
+]

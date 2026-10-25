@@ -1,0 +1,22 @@
+[
+  {
+    "id": "together/llama-3.3-70b/standard/global/2026-08-23",
+    "provider": "together",
+    "model": "llama-3.3-70b",
+    "model_name": "Llama 3.3 70B",
+    "developer": "meta",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 1.04,
+      "output": 1.04
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://www.together.ai/pricing",
+    "source_quote": "Llama 3.3 70B: Input $1.04 per 1M tokens, Output $1.04 per 1M tokens (serverless inference).",
+    "notes": "Meta publishes no first-party API price for Llama, so Llama pricing in this dataset lives under the hosts that sell it. Host prices are list prices of the host, not of Meta."
+  }
+]

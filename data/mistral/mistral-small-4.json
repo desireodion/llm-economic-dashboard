@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mistral/mistral-small-4/standard/global/2026-08-23",
+    "provider": "mistral",
+    "model": "mistral-small-4",
+    "model_name": "Mistral Small 4",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.15,
+      "output": 0.6
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://docs.mistral.ai/inference/pricing",
+    "source_quote": "Mistral Small 4: Input $0.15, Output $0.6 (USD per 1M tokens)."
+  }
+]

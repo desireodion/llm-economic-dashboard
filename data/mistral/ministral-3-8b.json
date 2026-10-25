@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mistral/ministral-3-8b/standard/global/2026-08-23",
+    "provider": "mistral",
+    "model": "ministral-3-8b",
+    "model_name": "Ministral 3 8B",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.15,
+      "output": 0.15
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://docs.mistral.ai/inference/pricing",
+    "source_quote": "Ministral 3 8B: Input $0.15, Output $0.15 (USD per 1M tokens)."
+  }
+]

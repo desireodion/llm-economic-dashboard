@@ -1,0 +1,21 @@
+[
+  {
+    "id": "moonshot/kimi-k3/standard/global/2026-08-23",
+    "provider": "moonshot",
+    "model": "kimi-k3",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 3.0,
+      "output": 15.0,
+      "cache_read": 0.3
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://platform.kimi.ai/docs/pricing/chat-k3",
+    "source_quote": "kimi-k3: Input (Cache Hit) $0.30, Input (Cache Miss) $3.00, Output $15.00 per 1M tokens.",
+    "notes": "Moonshot publishes input as cache hit and cache miss: miss is recorded as input, hit as cache_read. Caching is automatic; no separate write price is published. 1,048,576-token context window per the same page. Prices exclude applicable taxes per the page."
+  }
+]

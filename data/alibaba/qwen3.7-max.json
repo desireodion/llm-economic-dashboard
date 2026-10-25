@@ -1,0 +1,38 @@
+[
+  {
+    "id": "alibaba/qwen3.7-max/standard/intl-singapore/2026-08-23",
+    "provider": "alibaba",
+    "model": "qwen3.7-max",
+    "tier": "standard",
+    "region": "intl-singapore",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 2.5,
+      "output": 7.5
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "source_quote": "qwen3.7-max (Singapore): $2.5 input / $7.5 output per 1M tokens (50% limited-time discount applied).",
+    "notes": "The page marks these rates as carrying a 50 percent limited-time discount, with no published end date. This dataset records the price as printed; when the discount lapses, the change arrives as a new record, not an edit."
+  },
+  {
+    "id": "alibaba/qwen3.7-max/standard/cn-beijing/2026-08-23",
+    "provider": "alibaba",
+    "model": "qwen3.7-max",
+    "tier": "standard",
+    "region": "cn-beijing",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 1.65,
+      "output": 4.951
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "source_quote": "qwen3.7-max (China, Beijing): $1.65 input / $4.951 output (50% limited-time discount).",
+    "notes": "Alibaba prices the Beijing region separately and cheaper than the international Singapore endpoint; the USD figures are as printed on the international documentation page. Same limited-time discount language as the Singapore row."
+  }
+]

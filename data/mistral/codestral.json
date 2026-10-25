@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mistral/codestral/standard/global/2026-08-23",
+    "provider": "mistral",
+    "model": "codestral",
+    "model_name": "Codestral",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.3,
+      "output": 0.9
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://docs.mistral.ai/inference/pricing",
+    "source_quote": "Codestral: Input $0.3, Output $0.9 (USD per 1M tokens)."
+  }
+]

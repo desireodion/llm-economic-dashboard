@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mistral/glm-5.2/standard/global/2026-08-23",
+    "provider": "mistral",
+    "model": "glm-5.2",
+    "model_name": "Z.ai GLM 5.2",
+    "developer": "zai",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 1.4,
+      "output": 4.4
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://docs.mistral.ai/inference/pricing",
+    "source_quote": "Z.ai GLM 5.2 (third-party hosted): Input $1.4, Output $4.4 (USD per 1M tokens).",
+    "notes": "A third-party model hosted on Mistral's platform: provider is who bills (mistral), developer is who trained it (zai). Z.ai's own first-party pricing for this model is a separate record under a zai provider entry when added."
+  }
+]

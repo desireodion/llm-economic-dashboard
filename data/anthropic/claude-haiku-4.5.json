@@ -1,0 +1,43 @@
+[
+  {
+    "id": "anthropic/claude-haiku-4.5/standard/global/2026-08-23",
+    "provider": "anthropic",
+    "model": "claude-haiku-4.5",
+    "model_name": "Claude Haiku 4.5",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 1.0,
+      "output": 5.0,
+      "cache_read": 0.1,
+      "cache_write": [
+        { "ttl": "5m", "rate": 1.25 },
+        { "ttl": "1h", "rate": 2.0 }
+      ]
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "source_quote": "Claude Haiku 4.5 | $1 / MTok | $1.25 / MTok | $2 / MTok | $0.10 / MTok | $5 / MTok"
+  },
+  {
+    "id": "anthropic/claude-haiku-4.5/batch/global/2026-08-23",
+    "provider": "anthropic",
+    "model": "claude-haiku-4.5",
+    "model_name": "Claude Haiku 4.5",
+    "tier": "batch",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 0.5,
+      "output": 2.5
+    },
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "source_quote": "Claude Haiku 4.5 | $0.50 / MTok | $2.50 / MTok (Batch processing: 50% discount on both input and output tokens)"
+  }
+]

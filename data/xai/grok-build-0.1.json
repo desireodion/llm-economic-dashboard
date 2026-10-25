@@ -1,0 +1,33 @@
+[
+  {
+    "id": "xai/grok-build-0.1/standard/global/2026-08-23",
+    "provider": "xai",
+    "model": "grok-build-0.1",
+    "tier": "standard",
+    "region": "global",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "rates": {
+      "input": 1.0,
+      "output": 2.0,
+      "cache_read": 0.2
+    },
+    "context_tiers": [
+      {
+        "over_input_tokens": 200000,
+        "inclusive": true,
+        "as_published": ">= 200k tokens",
+        "rates": {
+          "input": 2.0,
+          "output": 4.0,
+          "cache_read": 0.4
+        }
+      }
+    ],
+    "effective_date": null,
+    "observed_date": "2026-08-23",
+    "source_url": "https://docs.x.ai/docs/models",
+    "source_quote": "grok-build-0.1 (<200k): $1.00 input, $0.20 cached, $2.00 output. grok-build-0.1 (>=200k): $2.00 input, $0.40 cached, $4.00 output.",
+    "notes": "256k context window per the same page."
+  }
+]
