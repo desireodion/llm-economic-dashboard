@@ -12,7 +12,3 @@ FROM adoption_snapshots a
 LEFT JOIN yearly_price y ON y.year = a.year
 ORDER BY a.label, a.year;
 
-SELECT threshold_model, MIN(release_date), MAX(release_date), COUNT(*)
-FROM price_at_fixed_performance
-WHERE benchmark = 'MMLU'
-GROUP BY 1;

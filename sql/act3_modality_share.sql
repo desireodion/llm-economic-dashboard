@@ -1,6 +1,5 @@
 -- Act 3: what task mix were models being used to create each year (cummulative modality share)
 -- Exploratory: total downloads by their merged modality
-
 WITH labeled AS (
     SELECT EXTRACT(YEAR FROM created)::int AS created_year, merged_modality,
            CASE

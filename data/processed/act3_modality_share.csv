@@ -1,0 +1,33 @@
+created_year,task_group,downloads,share_pct
+2022,Embeddings & classification,27800554632.0,78.4
+2022,Text generation,3739104112.0,10.6
+2022,Audio & speech,2190956844.0,6.2
+2022,Undocumented,744177611.0,2.1
+2022,Image generation,577045013.0,1.6
+2022,Multimodal,313858622.0,0.9
+2022,Other combinations,74649220.0,0.2
+2023,Embeddings & classification,5622305906.0,68.7
+2023,Multimodal,655324319.0,8.0
+2023,Undocumented,580851104.0,7.1
+2023,Audio & speech,573838758.0,7.0
+2023,Text generation,560403729.0,6.9
+2023,Image generation,174080259.0,2.1
+2023,Video,12399226.0,0.2
+2023,Other combinations,1490813.0,0.0
+2024,Embeddings & classification,1442274345.0,30.5
+2024,Text generation,1422695273.0,30.1
+2024,Audio & speech,617310637.0,13.1
+2024,Tabular Data,456837364.0,9.7
+2024,Image generation,286996391.0,6.1
+2024,Undocumented,195533220.0,4.1
+2024,Multimodal,172722482.0,3.7
+2024,Video,128036677.0,2.7
+2024,Other combinations,2466936.0,0.1
+2025,Text generation,821220649.0,55.6
+2025,Embeddings & classification,246975794.0,16.7
+2025,Multimodal,147096575.0,10.0
+2025,Image generation,110068969.0,7.4
+2025,Video,99079261.0,6.7
+2025,Audio & speech,44413238.0,3.0
+2025,Other combinations,4435397.0,0.3
+2025,Undocumented,4702763.0,0.3

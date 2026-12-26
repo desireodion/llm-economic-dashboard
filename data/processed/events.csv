@@ -1,0 +1,32 @@
+event_id,event_date,event_name,event_category,organisation,impact_area,source_url,source_type,verification_status
+E001,2020-06-11,GPT-3 Release,Model Launch,OpenAI,Model competition,https://arxiv.org/abs/2005.14165,Primary,Verified
+E002,2022-11-30,ChatGPT / GPT-3.5 Launch,Model Launch,OpenAI,Consumer & Enterprise Adoption,https://openai.com/index/chatgpt/,Primary,Verified
+E003,2023-03-01,GPT-3.5 Turbo API Launch & Price Cut,Price Cut,OpenAI,API Pricing Competition,https://openai.com/index/introducing-chatgpt-and-whisper-apis/,Primary,Verified
+E004,2023-03-14,GPT-4 Release,Model Launch,OpenAI,Frontier Model Capabilities,https://openai.com/index/gpt-4-research/,Primary,Verified
+E005,2023-07-11,Claude 2 Launch,Model Launch,Anthropic,Long-context Competition,https://www.anthropic.com/news/claude-2,Primary,Verified
+E006,2023-07-18,Llama 2 Open Source Release,Model Launch,Meta,Open Source Ecosystem,https://about.fb.com/news/2023/07/llama-2/,Primary,Verified
+E007,2023-09-27,Mistral 7B Release,Model Launch,Mistral AI,Open Source Efficiency,https://mistral.ai/news/announcing-mistral-7b/,Primary,Verified
+E008,2023-11-06,GPT-4 Turbo Launch & API Price Reductions,Price Cut,OpenAI,Frontier Pricing Dynamics,https://openai.com/index/new-models-and-developer-products-announced-at-devday/,Primary,Verified
+E009,2023-12-06,Gemini 1.0 Launch,Model Launch,Google,Multimodal Competition,https://blog.google/technology/ai/google-gemini-ai/,Primary,Verified
+E010,2024-02-15,Gemini 1.5 Pro Release,Model Launch,Google,Context Window Scaling,https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/,Primary,Verified
+E011,2024-02-26,Mistral Large Launch,Model Launch,Mistral AI,Enterprise Model Competition,https://mistral.ai/news/mistral-large/,Primary,Verified
+E012,2024-03-04,Claude 3 Family Release,Model Launch,Anthropic,Tiered API Pricing,https://www.anthropic.com/news/claude-3-family,Primary,Verified
+E013,2024-05-06,DeepSeek-V2 Launch,Model Launch,DeepSeek,Price Disruption,https://github.com/deepseek-ai/DeepSeek-V2,Primary,Verified
+E014,2024-05-13,GPT-4o Launch & Price Cut,Price Cut,OpenAI,Frontier API Price Compression,https://openai.com/index/hello-gpt-4o/,Primary,Verified
+E015,2024-05-14,Gemini 1.5 Flash Release,Model Launch,Google,Lightweight API Competition,https://blog.google/technology/developer/google-io-2024-keynote-developer-updates/,Primary,Verified
+E016,2024-06-20,Claude 3.5 Sonnet Launch,Model Launch,Anthropic,Mid-tier Performance Benchmark,https://www.anthropic.com/news/claude-3-5-sonnet,Primary,Verified
+E017,2024-07-18,GPT-4o mini Launch,Model Launch,OpenAI,Small Model Pricing War,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,Primary,Verified
+E018,2024-07-23,Llama 3.1 405B & 70B Release,Model Launch,Meta,Open Source Frontier Competition,https://about.fb.com/news/2024/07/meta-llama-3-1/,Primary,Verified
+E019,2024-09-24,Gemini 1.5 Price Cut & Flash-8B Launch,Price Cut,Google,Commoditized LLM Pricing,https://developers.googleblog.com/en/gemini-15-flash-8b-is-now-generally-available/,Primary,Verified
+E020,2024-12-26,DeepSeek-V3 Launch,Model Launch,DeepSeek,Training & Inference Efficiency,https://github.com/deepseek-ai/DeepSeek-V3,Primary,Verified
+E021,2025-01-20,DeepSeek-R1 Launch (DeepSeek Moment),DeepSeek Moment,DeepSeek,Global Market & Pricing Shock,https://github.com/deepseek-ai/DeepSeek-R1,Primary,Verified
+E022,2025-02-05,Gemini 2.0 Flash General Availability,Model Launch,Google,Real-time Multimodal API,https://blog.google/technology/developer/gemini-2-flash-thinking-mode-updates/,Primary,Verified
+E023,2025-03-01,Gemini 2.5 Pro Announcement,Model Launch,Google,Enterprise AI Reasoning,https://ai.google.dev/gemini-api/docs/pricing,Primary,Verified
+E024,2025-04-01,Llama 4 Scout 17B Release,Model Launch,Meta,Open Source Edge Models,https://about.fb.com/news/,Primary,Verified
+E025,2025-09-01,Claude Sonnet 4.6 Release,Model Launch,Anthropic,Enterprise Coding & Workflows,https://platform.claude.com/docs/en/about-claude/pricing.md,Primary,Verified
+E026,2026-01-01,Mistral Medium 3.5 Release,Model Launch,Mistral AI,European Sovereign AI Market,https://docs.mistral.ai/inference/pricing,Primary,Verified
+E027,2026-02-01,DeepSeek-V4 Flash Release,Model Launch,DeepSeek,Global Price Benchmark,https://api-docs.deepseek.com/quick_start/pricing,Primary,Verified
+E028,2026-03-01,GPT-5.5 Launch,Model Launch,OpenAI,Frontier Intelligence Benchmark,https://developers.openai.com/api/docs/pricing.md,Primary,Verified
+E029,2026-04-01,Gemini 3.1 Pro Preview,Model Launch,Google,Multimodal Frontier,https://ai.google.dev/gemini-api/docs/pricing,Primary,Verified
+E030,2026-06-01,Claude Opus 4.8 Release,Model Launch,Anthropic,Enterprise Autonomous Agents,https://platform.claude.com/docs/en/about-claude/pricing.md,Primary,Verified
+E031,2026-08-23,Global Multi-Provider Price Snapshot (Q3 2026),Price Cut,"Industry-wide (Alibaba, OpenAI, Anthropic, Google, xAI, Kimi)",Global LLM API Market,https://developers.openai.com/api/docs/pricing.md,Primary,Verified

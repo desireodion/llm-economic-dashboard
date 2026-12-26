@@ -54,6 +54,12 @@ SELECT * FROM model_downloads;
 SELECT COUNT(*), COUNT(DISTINCT model), MIN(snapshot_date), MAX(snapshot_date)
 FROM model_downloads;
 
+-- act 2: choosing one benchmark for the analysis and cross checking which models with highest count were used for the benchmark
+SELECT threshold_model, MIN(release_date), MAX(release_date), COUNT(*)
+FROM price_at_fixed_performance
+WHERE benchmark = 'MMLU'
+GROUP BY 1;
+
 -- acts 3: draft
 -- what are the total number of downloads per merged modality
 SELECT 
