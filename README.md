@@ -27,6 +27,57 @@ An interactive data story built with Python, PostgreSQL and Streamlit. It follow
 3. **Open models shifted from components to products.** Among open models created in 2022, 78% of downloads were embeddings and classification models and 11% were text generation. For models created in 2025 the shares are 17% and 56%. Multimodal rose from 0.9% to 10% and video from none to 6.7%. The 2025 group is small (178 models vs 1,014 in 2022), and five Qwen models account for about half of its downloads.
 
 ---
+## Questions you might have
+
+<details>
+<summary><b>Did LLMs really get 860× cheaper?</b></summary>
+
+Not LLMs in general. What fell about 860× is the cheapest known way to *reach a fixed performance level*: GPT-3-level on MMLU cost \$60 per 1M tokens with gpt-3 in Nov 2021 and \$0.07 with gemini-1.5-flash-8b in Oct 2024. Those are different models, which is the point of holding performance fixed. Frontier model prices did not fall this far.
+</details>
+
+<details>
+<summary><b>Did falling prices cause the jump in adoption?</b></summary>
+
+The data can't say, though the The timing fits: GPT-3-level prices fell below \$1 in 2023, and respondents reporting AI use rose from 55% to 78% in 2024. But ChatGPT launched in late 2022, AI use also jumped in 2018 before modern LLMs, and annual data can't separate these explanations.
+</details>
+
+<details>
+<summary><b>Doesn't the GPT-4-level result undercut your story?</b></summary>
+
+GPT-4-level prices fell below \$1 only in February 2025, after the 2024 adoption rise, so the "price first" ordering holds only for the GPT-3 threshold. What both thresholds show is that prices fell by orders of magnitude while adoption rose. This is to say GPT-4 level narrowed done the story.
+</details>
+
+<details>
+<summary><b>Why MMLU?</b></summary>
+
+It has the longest and cleanest price series and is widely used. HumanEval, MATH-500, MATH Level 5 and GPQA Diamond also showed prices falling within each series, but I show only MMLU, because, it is a multiple-choice knowledge test, so it is a proxy for capability, not a complete measure.
+</details>
+
+<details>
+<summary><b>What does "adoption" measure here?</b></summary>
+
+The share of survey respondents who say their organization uses AI in at least one business function (for generative AI, "regular use"), from McKinsey's surveys as reported by the Stanford AI Index. It is self-reported, so the AI Index calls it directional. It covers AI in general, not LLMs only, and doesn't show which industries or company types adopted.
+</details>
+
+<details>
+<summary><b>How reliable is the "what they built" chart?</b></summary>
+
+It describes widely downloaded open models, grouped by creation year, using cumulative downloads. The 2025 group is small (178 models vs 1,014 in 2022), and five Qwen models account for about half of its downloads, so read it as a shift in what open-model users download, not all AI use.
+</details>
+
+<details>
+<summary><b>How do I know the numbers are right?</b></summary>
+
+Each query was compared with an independent pandas calculation, and the mismatches I found are listed under "How I validated the numbers" above, including a snapshot mix-up and a table loaded three times.
+</details>
+
+<details>
+<summary><b>Why is nothing here about Africa or Nigeria?</b></summary>
+
+I found no nationally representative generative AI adoption survey for Nigeria or most of Africa, so this analysis can't speak to African adoption. That gap is itself a finding.
+</details>
+
+---
 
 ## Data sources
 
@@ -99,8 +150,8 @@ The full list is in the dashboard's "Caveats and methodology" section and in [`d
 ## Run it yourself
 
 ```bash
-git clone TODO-your-repo-url
-cd TODO-repo-folder
+git clone https://github.com/desireodion/llm-economic-dashboard
+cd data-analysis-projects
 python -m venv .venv
 .venv\Scripts\activate          # Windows. On macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
