@@ -6,11 +6,10 @@ An interactive data story built with Python, PostgreSQL and Streamlit. It follow
 
 **Live dashboard:** **TODO: add your Streamlit link here**
 
-![Act 1: the price collapse](doc\screenshots\act1_price_collapse.png)
-![Act 2: adoption](doc/screenshots/act2_adoption.png)
-![Act 3: what they built](doc/screenshots/act3_task_mix.png)
+![Act 1: the price collapse](docs/screenshots/act1_price_collapse.png)
+![Act 2: adoption](docs/screenshots/act2_addoption_overlay.png)
+![Act 3: what they built](docs/screenshots/act3_modality%20shares.png)
 
-<!-- TODO: change the three file names above to match the screenshots you saved -->
 
 ---
 
@@ -28,12 +27,12 @@ An interactive data story built with Python, PostgreSQL and Streamlit. It follow
 
 | What | Source | Used for |
 |---|---|---|
-| Lowest price to reach a performance level | [Epoch AI, LLM inference price trends](https://epoch.ai/data-insights/llm-inference-price-trends) | Act 1, Act 2 |
+| Lowest price to reach a performance level | [Epoch AI, LLM inference price trends](https://epoch.ai/data-insights/llm-inference-price-trends). Ben Cottier et al. (2025), "LLM inference prices have fallen rapidly but unequally across tasks". Published online at epoch.ai. Retrieved from 'https://epoch.ai/data-insights/llm-inference-price-trends' [online resource]. Accessed 28 Dec 2026.| Act 1, Act 2 |
 | Organizational AI adoption | [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report), Figure 4.3.1 (based on McKinsey's State of AI surveys) | Act 2 |
 | Open-model downloads | [Hugging Face dataset `mmpr/open_model_evolution_data`](https://huggingface.co/datasets/mmpr/open_model_evolution_data) (snapshot of 21 Dec 2026) | Act 3 |
 | Launch events | Hand-built events table, one verified source URL per event | Act 1 markers |
-| API price list (Aug 2026) | [LLM Price History repo](https://github.com/Finest-AI/llm-price-history) | Loaded into the database, not charted |
-| Launch prices 2023 to 2026 | [LLMCalculator](https://llmcalculator.net/llm-pricing-history) | Loaded into the database, not charted |
+| API price list (Aug 2026) | [LLM Price History repo](https://github.com/Finest-AI/llm-price-history) llm-price-history, github.com/finest-ai/llm-price-history, record id(s) and observed_date(s).| Loaded into the database, not charted |
+| Launch prices 2023 to 2026 | [LLMCalculator](https://llmcalculator.net/llm-pricing-history): LLMCalculator.net (2026). "LLM API Pricing History 2023–2026." https://llmcalculator.net/llm-pricing-history (CC BY 4.0). | Loaded into the database, not charted |
 
 **TODO:** check the license and attribution requirements of each source and add them here.
 
@@ -59,8 +58,8 @@ data/raw  ->  pandas cleaning  ->  PostgreSQL (7 tables)  ->  sql/act*.sql  ->  
 
 ## How I validated the numbers
 
-- Each act's SQL output was compared with an independent pandas calculation (row counts, values and share totals). **TODO: confirm the Act 1, 2 and 3 checks have all been run to a pass before keeping this line.**
-- **A mismatch that turned out to be two snapshots.** My SQL modality totals were lower than pandas in all 52 groups. A model-by-model comparison showed that I had reloaded a live dataset on a later date. I saved the snapshot (21 Dec 2026), added a `snapshot_date` column and reloaded. After that, all 1,940 models matched exactly.
+- Each act's SQL output was compared with an independent pandas calculation (row counts, values and share totals). 
+- **There was a mismatch that turned out to be two different snapshots.** My SQL modality totals were lower than pandas in all 52 groups. A model-by-model comparison showed that I had reloaded a live dataset on a later date. I saved the snapshot (21 Dec 2026), added a `snapshot_date` column and reloaded. After that, all 1,940 models matched exactly.
 - **A load that ran three times.** Comparing `COUNT(*)` with `COUNT(DISTINCT model)` showed 5,820 rows for 1,940 models. I truncated and reloaded the table.
 - **Price changes that went up.** A `LAG` without a partition compared prices from different performance thresholds. Partitioning by benchmark and threshold made every change zero or negative.
 - **A result that complicated the story.** I tested a second threshold (GPT-4-level) and found the price only crossed \$1 in February 2025. I reported it on the dashboard instead of dropping it.
@@ -122,4 +121,4 @@ requirements.txt
 
 ## About
 
-Built by **TODO: your name** as a first portfolio project. **TODO: LinkedIn or email.**
+Built by **Desire Odion** as a first portfolio project. **https://www.linkedin.com/in/desire-odion-87b82527b/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BVgDkvD%2BhRQisTmA5WGkiRQ%3D%3D**
