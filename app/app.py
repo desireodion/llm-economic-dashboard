@@ -132,7 +132,7 @@ st.write("After price dropped there was a pattern, more AI models were being ado
         "The chart below shows the percentage rate at which organisations adopted AI models through the years even when GenAI began to launch. "
         "AI was been adopted even before GenAI began to launch, though GenAI was been adopted at a much higher rate from 2023. "
         "The chart also used the same model and threshold as the first act, "
-        "and in this act we can see that the adoption rate of AI rose from 2023 (with the launch of GenAI)to 2024, the year after GPT-3-level prices fell below $1 in 2023.")
+        "and in this act we can see that the adoption rate of AI rose from 2023 (with the launch of GenAI) to 2024, the year after GPT-3-level prices fell below $1 in 2023.")
 
 ov = load("act2_adoption_overlay.csv")
 ov["adoption_pct"] = ov["response_percentage"] * 100

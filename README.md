@@ -1,69 +1,125 @@
 # LLM Economics & Adoption Dashboard
 
-**As LLMs got dramatically cheaper, who adopted them and what did they build?**
+> **As LLMs got cheaper, who adopted them, and what did they build?**
 
-An interactive data story exploring the collapse of LLM API pricing (2023–2026) alongside
-adoption trends from the Stanford AI Index and the Hugging Face ecosystem.
+An interactive data story built with Python, PostgreSQL and Streamlit. It follows three things: how much cheaper it became to reach a fixed level of model performance, how organizational AI adoption changed over the same years, and how the mix of open models people download has shifted.
 
-**Live dashboard:** [streamlit link here]
- **Built with:** Python · pandas · PostgreSQL ·  Streamlit
+**Live dashboard:** **TODO: add your Streamlit link here**
+
+![Act 1: the price collapse](doc\screenshots\act1_price_collapse.png)
+![Act 2: adoption](doc/screenshots/act2_adoption.png)
+![Act 3: what they built](doc/screenshots/act3_task_mix.png)
+
+<!-- TODO: change the three file names above to match the screenshots you saved -->
 
 ---
 
-## Key Findings
+## Key findings
 
-1. **GPT-class intelligence got ~100× cheaper in 3 years** — input token prices for
-frontier models fell from $30/1M tokens (GPT-4, 2023) to under $0.30 (2026).
-2. **Adoption followed price, not capability** — organizational adoption (Stanford HAI)
-accelerated fastest in the two years after the first sub-$1/1M-token model launched.
-3. **Open-source downloads exploded once cheap capable models existed** — Hugging Face
-download shares for open-weight models grew from X% (2023) to Y% (2025).
+1. **The price of a fixed level of capability collapsed.** The cheapest known way to reach GPT-3-level performance on MMLU fell from \$60 per 1M tokens (gpt-3, Nov 2021) to \$0.07 (gemini-1.5-flash-8b, Oct 2024), about 860x. For GPT-4-level performance the fall was from \$37.50 (gpt-4-0314, Mar 2023) to \$0.175 (Gemini 2.0 Flash, Feb 2025), about 210x. This is the price of *matching a fixed performance level*, not the price of frontier models.
 
-*Each finding is backed by a chart in the dashboard and a SQL query in `/sql`.*
+2. **Adoption rose as prices fell, and the timing depends on the threshold.** Respondents reporting AI use at their organization rose from 55% (2023) to 78% (2024) to 88% (2025); for generative AI, from 33% to 71% to 79%. GPT-3-level prices fell below \$1 in 2023, the year before the jump. GPT-4-level prices fell below \$1 only in February 2025, so the "price first" ordering does not hold for that threshold. Annual data cannot separate price from other causes such as the launch of ChatGPT, and adoption also rose from 20% to 47% in 2018, before modern LLMs.
 
-## Data Sources
+3. **Open models shifted from components to products.** Among open models created in 2022, 78% of downloads were embeddings and classification models and 11% were text generation. For models created in 2025 the shares are 17% and 56%. Multimodal rose from 0.9% to 10% and video from none to 6.7%. The 2025 group is small (178 models vs 1,014 in 2022), and five Qwen models account for about half of its downloads.
 
-| Source | Used for | Link |
-| --- | --- | --- |
-| LLM Price History (GitHub) | API pricing over time | https://github.com/Finest-AI/llm-price-history |
-| LLMCalculator price timeline | Early 2023–2024 price history (CC BY 4.0) | https://llmcalculator.net/llm-pricing-history |
-| Stanford HAI AI Index 2026 | Adoption %, investment, download shares | https://hai.stanford.edu/ai-index/2026-ai-index-report |
-| Hugging Face Hub API | Model metadata, downloads, release dates | https://huggingface.co/docs/hub/en/api |
-| Weekly download time series| Data Provenance Initiative / Economies of Open Intelligence| https://arxiv.org/abs/2512.03073 (dataset linked from paper & HF Space)|
+---
 
-## Methodology & Caveats
+## Data sources
 
-- The price-history repo is young; deep 2023–2024 history comes from LLMCalculator.
-- HF API returns *cumulative current* downloads, not a time series. Time dimension comes
-from `createdAt` and AI Index quarterly download shares.
-- AI Index figures are annual snapshots — good for headline trends, not monthly granularity.
+| What | Source | Used for |
+|---|---|---|
+| Lowest price to reach a performance level | [Epoch AI, LLM inference price trends](https://epoch.ai/data-insights/llm-inference-price-trends) | Act 1, Act 2 |
+| Organizational AI adoption | [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report), Figure 4.3.1 (based on McKinsey's State of AI surveys) | Act 2 |
+| Open-model downloads | [Hugging Face dataset `mmpr/open_model_evolution_data`](https://huggingface.co/datasets/mmpr/open_model_evolution_data) (snapshot of 21 Dec 2026) | Act 3 |
+| Launch events | Hand-built events table, one verified source URL per event | Act 1 markers |
+| API price list (Aug 2026) | [LLM Price History repo](https://github.com/Finest-AI/llm-price-history) | Loaded into the database, not charted |
+| Launch prices 2023 to 2026 | [LLMCalculator](https://llmcalculator.net/llm-pricing-history) | Loaded into the database, not charted |
 
-## Pipeline
+**TODO:** check the license and attribution requirements of each source and add them here.
 
-```javascript
-HF Hub API / price repo / AI Index  →  pandas cleaning  →  PostgreSQL  →  SQL analysis  →  Streamlit + Plotly
-     data/raw/                          notebooks/           4 tables         sql/               app/
+---
+
+## How it works
+
+```
+data/raw  ->  pandas cleaning  ->  PostgreSQL (7 tables)  ->  sql/act*.sql  ->  export_queries.py  ->  data/processed/*.csv  ->  Streamlit app
 ```
 
-## Repo Structure
+- **Cleaning and loading:** `notebooks/llm_datasets.ipynb` reads each raw file, cleans it with pandas and loads it into PostgreSQL.
+- **Database tables:** `providers`, `price_records`, `price_at_fixed_performance`, `events`, `adoption_snapshots`, `model_downloads`, `hf_downloads_by_developer`.
+- **Analysis queries:** one SQL file per act in `sql/`.
+- **Export:** `export_queries.py` runs each `act*.sql` file and writes the result to `data/processed/`.
+- **Dashboard:** `app/app.py` reads those CSV files.
 
-```javascript
-├── data/raw/          # untouched downloads
-├── data/processed/    # cleaned outputs
-├── sql/               # analysis queries (joins, window functions, CTEs)
-├── notebooks/         # exploration & validation
-└── app/               # Streamlit dashboard
-```
+**Why the deployed app reads CSVs and not the database:** Streamlit Community Cloud cannot reach a database running on a laptop. The CSVs are the saved outputs of the SQL queries, so the dashboard shows a snapshot, which refreshes when I rerun the export. A hosted database would make it live.
 
-## How to Run
+**SQL used:** joins across tables, `GROUP BY` aggregations, window functions (`LAG` with `PARTITION BY` for price changes, `SUM() OVER` for shares of a total), CTEs for multi-step logic, and `CASE` expressions to group 52 modality labels into task groups.
+
+---
+
+## How I validated the numbers
+
+- Each act's SQL output was compared with an independent pandas calculation (row counts, values and share totals). **TODO: confirm the Act 1, 2 and 3 checks have all been run to a pass before keeping this line.**
+- **A mismatch that turned out to be two snapshots.** My SQL modality totals were lower than pandas in all 52 groups. A model-by-model comparison showed that I had reloaded a live dataset on a later date. I saved the snapshot (21 Dec 2026), added a `snapshot_date` column and reloaded. After that, all 1,940 models matched exactly.
+- **A load that ran three times.** Comparing `COUNT(*)` with `COUNT(DISTINCT model)` showed 5,820 rows for 1,940 models. I truncated and reloaded the table.
+- **Price changes that went up.** A `LAG` without a partition compared prices from different performance thresholds. Partitioning by benchmark and threshold made every change zero or negative.
+- **A result that complicated the story.** I tested a second threshold (GPT-4-level) and found the price only crossed \$1 in February 2025. I reported it on the dashboard instead of dropping it.
+- **A table I chose not to build.** A suggested "adopter segment and use case" table had no data source, so I left it out.
+
+---
+
+## Limitations
+
+The full list is in the dashboard's "Caveats and methodology" section and in [`docs/methodology.md`](docs/methodology.md). The main ones:
+
+- Annual data shows ordering, not causation.
+- Prices are the lowest known price at a performance level, not what typical users pay.
+- Adoption counts respondents reporting AI use, not LLM use, and not which industries adopted.
+- Act 3 covers open-weight models only, using cumulative downloads grouped by creation year, and the 2025 group is small and concentrated.
+- I found no nationally representative generative AI adoption survey for Nigeria or most of Africa, so this story cannot speak to African adoption.
+
+---
+
+## Run it yourself
 
 ```bash
+git clone TODO-your-repo-url
+cd TODO-repo-folder
+python -m venv .venv
+.venv\Scripts\activate          # Windows. On macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-# set DATABASE_URL in .env
-python scripts/load_data.py
-streamlit run app/main.py
+python -m streamlit run app/app.py
 ```
+
+To rebuild the CSVs from the database (optional): install PostgreSQL, copy `.env.example` to `.env` and set `DATABASE_URL`, load the data with `notebooks/llm_datasets.ipynb`, then run `python export_queries.py`.
+
+---
+
+## Project structure
+
+```
+app/                 Streamlit app (app.py)
+data/raw/            untouched downloads
+data/processed/      CSV outputs of the SQL queries (read by the app)
+docs/                methodology.md and screenshots/
+notebooks/           cleaning, loading and validation notebook
+sql/                 one query file per act, plus checks.sql
+export_queries.py    runs the act queries and writes the CSVs
+requirements.txt
+.env.example         shows the variable name, never the real value
+```
+
+---
 
 ## What changed
 
-- **2026-10-XX** — initial release: pricing + adoption story, hero chart with launch annotations
+- **Oct 2026:** three-act structure added to the original plan (price collapse, who adopted, what they built).
+- **Oct 2026:** the AI Index adoption series became the Act 2 backbone. A US adoption tracker was dropped because its series starts in 2024, after most of the price drops. A capability-tier price index was replaced by Epoch AI's fixed-performance prices.
+- **Dec 2026:** the downloads dataset turned out to hold snapshots from 2025 onward, not a 2020 to 2025 weekly series, so Act 3 compares models by creation year instead of showing downloads over time.
+- **Dec 2026:** SQL results validated against pandas; dashboard built; a GPT-4-level threshold added after finding that the price-first ordering depends on the threshold.
+
+---
+
+## About
+
+Built by **TODO: your name** as a first portfolio project. **TODO: LinkedIn or email.**
