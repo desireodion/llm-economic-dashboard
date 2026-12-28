@@ -6,8 +6,13 @@ An interactive data story built with Python, PostgreSQL and Streamlit. It follow
 
 **Live dashboard:** **TODO: add your Streamlit link here**
 
+**Act 1: The price collapse:** 
 ![Act 1: the price collapse](docs/screenshots/act1_price_collapse.png)
+
+**Act 2: Adoption**
 ![Act 2: adoption](docs/screenshots/act2_addoption_overlay.png)
+
+**Act 3: What they built**
 ![Act 3: what they built](docs/screenshots/act3_modality%20shares.png)
 
 
@@ -25,16 +30,28 @@ An interactive data story built with Python, PostgreSQL and Streamlit. It follow
 
 ## Data sources
 
-| What | Source | Used for |
-|---|---|---|
-| Lowest price to reach a performance level | [Epoch AI, LLM inference price trends](https://epoch.ai/data-insights/llm-inference-price-trends). Ben Cottier et al. (2025), "LLM inference prices have fallen rapidly but unequally across tasks". Published online at epoch.ai. Retrieved from 'https://epoch.ai/data-insights/llm-inference-price-trends' [online resource]. Accessed 28 Dec 2026.| Act 1, Act 2 |
-| Organizational AI adoption | [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report), Figure 4.3.1 (based on McKinsey's State of AI surveys) | Act 2 |
-| Open-model downloads | [Hugging Face dataset `mmpr/open_model_evolution_data`](https://huggingface.co/datasets/mmpr/open_model_evolution_data) (snapshot of 21 Dec 2026) | Act 3 |
-| Launch events | Hand-built events table, one verified source URL per event | Act 1 markers |
-| API price list (Aug 2026) | [LLM Price History repo](https://github.com/Finest-AI/llm-price-history) llm-price-history, github.com/finest-ai/llm-price-history, record id(s) and observed_date(s).| Loaded into the database, not charted |
-| Launch prices 2023 to 2026 | [LLMCalculator](https://llmcalculator.net/llm-pricing-history): LLMCalculator.net (2026). "LLM API Pricing History 2023–2026." https://llmcalculator.net/llm-pricing-history (CC BY 4.0). | Loaded into the database, not charted |
+| What | Source | Used for | License |
+|---|---|---|---|
+| Lowest price to reach a performance level | Epoch AI [1] | Act 1, Act 2 | [CC BY 4.0]
+| Organizational AI adoption | Stanford AI Index 2026, Figure 4.3.1 [2] | Act 2 | CC BY-ND 4.0: Charts by me, Data by AI Index |
+| Open-model downloads | Hugging Face dataset `mmpr/open_model_evolution_data` [3, 4] | Act 3 | Not stated on the dataset card |
+| Launch events | Hand-built events table, one source URL per event | Act 1 markers | n/a |
+| API price list (Aug 2026) | LLM Price History repo [5] | Loaded, not charted | [CC BY 4.0]
+| Launch prices 2023 to 2026 | LLMCalculator [6] | Loaded, not charted | CC BY 4.0 |
 
-**TODO:** check the license and attribution requirements of each source and add them here.
+## References
+
+[1] Cottier, B., et al. (2025). *LLM inference prices have fallen rapidly but unequally across tasks*. Epoch AI. https://epoch.ai/data-insights/llm-inference-price-trends. Accessed 28 Dec 2026.
+
+[2] Sajadieh, S., Fattorini, L., Perrault, R., Gil, Y., Parli, V., et al. (2026). *The AI Index 2026 Annual Report*. AI Index Steering Committee, Institute for Human-Centered AI, Stanford University, Stanford, CA, April 2026. https://hai.stanford.edu/ai-index/2026-ai-index-report. https://doi.org/10.48550/arXiv.2606.15708. Adoption figures (Figure 4.3.1) are drawn from McKinsey & Company's State of AI surveys.
+
+[3] Longpre, S., Akiki, C., Lund, C., Kulkarni, A., Chen, E., Solaiman, I., Ghosh, A., Jernite, Y., & Kaffee, L.-A. (2025). *Economies of Open Intelligence: Tracing Power & Participation in the Model Ecosystem*. arXiv:2512.03073. https://arxiv.org/abs/2512.03073
+
+[4] mmpr. *open_model_evolution_data* [dataset]. Hugging Face. https://huggingface.co/datasets/mmpr/open_model_evolution_data. Companion dataset to [3]. Snapshot used: 21 Dec 2026.
+
+[5] Finest-AI. *llm-price-history* [dataset]. GitHub. https://github.com/Finest-AI/llm-price-history. Prices observed 23 Aug 2026.
+
+[6] LLMCalculator.net (2026). *LLM API Pricing History 2023–2026*. https://llmcalculator.net/llm-pricing-history (CC BY 4.0).
 
 ---
 
@@ -121,4 +138,4 @@ requirements.txt
 
 ## About
 
-Built by **Desire Odion** as a first portfolio project. **https://www.linkedin.com/in/desire-odion-87b82527b/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BVgDkvD%2BhRQisTmA5WGkiRQ%3D%3D**
+Built by **Desire Odion** as a first portfolio project. **www.linkedin.com/in/desire-odion-87b82527b**
