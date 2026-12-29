@@ -47,7 +47,7 @@ with st.container():
           .pivot_table(index="task_group", columns="created_year",
                        values="share_pct", aggfunc="sum").fillna(0))
 
-   def kpi_card(label, value):
+def kpi_card(label, value):
     return (f'<div style="flex:1 1 180px;border:1px solid rgba(128,128,128,.35);'
             f'border-radius:10px;padding:12px 14px;">'
             f'<div style="font-size:0.8rem;opacity:.75;">{label}</div>'
@@ -222,10 +222,10 @@ for i, name in enumerate(names):
                         showarrow=False, xanchor="left", xshift=6, align="left",
                         font=dict(size=11, color=color))
 
-fig3.update_layout(margin=dict(l=100, r=100, t=20, b=40), height=520)
+fig3.update_layout(margin=dict(l=100, r=100, t=20, b=40), height=520, dragmode=False)
 fig3.update_yaxes(visible=False, range=[-8, 90])
 fig3.update_xaxes(tickvals=[2022, 2025], range=[2021.5, 2025.5], showgrid=False)
-st.plotly_chart(fig3)
+st.plotly_chart(fig3, config={"displayModeBar": False})
 st.caption("Source: Hugging Face model downloads (https://huggingface.co/datasets/mmpr/open_model_evolution_data: snapshot 21 Dec 2026), grouped by the year "
            "each model was created. Cumulative downloads of open-weight models only; the 2025 "
            "group has far fewer models (178 vs 1,014 in 2022) and has had less time to "
