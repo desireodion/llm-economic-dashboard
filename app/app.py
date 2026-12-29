@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import textwrap
 
 st.set_page_config(page_title="LLM Economics & Adoption", layout="centered")
 
@@ -46,15 +47,21 @@ with st.container():
           .pivot_table(index="task_group", columns="created_year",
                        values="share_pct", aggfunc="sum").fillna(0))
 
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Cost to match GPT-3-level MMLU",
-              f"~{round(ratio, -1):,.0f}× cheaper")
-    c2.metric("Respondents report, 2023 to 2024",
-              f"{before:.0f}% to {after:.0f}%")
-    tg = "Text generation"
-    c3.metric("Text-generation share of downloads",
-              f"{pv.loc[tg, 2022]:.0f}% to {pv.loc[tg, 2025]:.0f}%")
+   def kpi_card(label, value):
+    return (f'<div style="flex:1 1 180px;border:1px solid rgba(128,128,128,.35);'
+            f'border-radius:10px;padding:12px 14px;">'
+            f'<div style="font-size:0.8rem;opacity:.75;">{label}</div>'
+            f'<div style="font-size:1.6rem;font-weight:700;line-height:1.2;">{value}</div></div>')
 
+tg = "Text generation"
+cards = "".join([
+    kpi_card("Cost to match GPT-3-level MMLU", f"~{round(ratio, -1):,.0f}× cheaper"),
+    kpi_card("Respondents reporting AI use, 2023 to 2024", f"{before:.0f}% to {after:.0f}%"),
+    kpi_card("Text-generation share of downloads, 2022 to 2025 models",
+             f"{pv.loc[tg, 2022]:.0f}% to {pv.loc[tg, 2025]:.0f}%"),
+])
+st.markdown(f'<div style="display:flex;flex-wrap:wrap;gap:10px;">{cards}</div>',
+            unsafe_allow_html=True)
 
 # act 1
 st.subheader("Act 1: The price collapse")
@@ -64,69 +71,60 @@ Reaching GPT-3-level performance got about 860× cheaper between November 2021 a
 
 series = load("act1_price_series.csv", "release_date")
 s = (series[(series["benchmark"] == "MMLU") &
-            (series["threshold_model"].str.strip() == "GPT-3")]
-     .sort_values("release_date"))
+            (series["threshold_model"].str.strip() == "GPT-3")].sort_values("release_date"))
+g4 = (series[(series["benchmark"] == "MMLU") &
+             (series["threshold_model"].str.strip() == "GPT-4-0314")].sort_values("release_date"))
 
 first, last = s.iloc[0], s.iloc[-1]
 ratio = first["price"] / last["price"]
+ratio4 = g4.iloc[0]["price"] / g4.iloc[-1]["price"]
 
-fig = px.line(s, x="release_date", y="price", markers=True, log_y=True,
-              hover_data=["model_name"],
-              labels={"price": "USD per 1M tokens (log scale)", "release_date": ""})
+st.markdown(f"**Matching GPT-3-level MMLU got ~{round(ratio, -1):,.0f}× cheaper; "
+            f"GPT-4-level, ~{round(ratio4, -1):,.0f}×**")
 scale = st.radio("Price axis", ["Log", "Linear"], horizontal=True)
+
+hover = "%{customdata[0]}<br>$%{y:g} per 1M tokens<extra></extra>"
+fig = go.Figure()
+fig.add_trace(go.Scatter(x=s["release_date"], y=s["price"], mode="lines+markers",
+                         name="GPT-3-level", line=dict(color="#4c9be8"),
+                         customdata=s[["model_name"]], hovertemplate=hover))
+fig.add_trace(go.Scatter(x=g4["release_date"], y=g4["price"], mode="lines+markers",
+                         name="GPT-4-level", line=dict(color="#7bd88f"),
+                         customdata=g4[["model_name"]], hovertemplate=hover))
+
+# endpoint price labels
+ends = pd.DataFrame([first, last])
+fig.add_trace(go.Scatter(x=ends["release_date"], y=ends["price"], mode="markers+text",
+                         text=[f"${p:g}" for p in ends["price"]],
+                         textposition=["top right", "bottom left"],
+                         marker=dict(size=9, color="#ffb454"),
+                         showlegend=False, hoverinfo="skip"))
+
+# event markers
+events = load("events.csv", "event_date")
+in_range = events["event_date"].between(s["release_date"].min(), s["release_date"].max())
+events = events[in_range & events["event_id"].isin(['E003', 'E008', 'E014', 'E019'])]
+for _, e in events.sort_values("event_date").iterrows():
+    fig.add_shape(type="line", x0=e["event_date"], x1=e["event_date"], y0=0, y1=1,
+                  xref="x", yref="paper", line=dict(dash="dot", width=1, color="gray"))
+    fig.add_annotation(x=e["event_date"], y=1, yref="paper", text=e["event_name"],
+                       showarrow=False, textangle=-90, yanchor="top",
+                       font=dict(size=10))
+
 if scale == "Log":
     fig.update_yaxes(type="log", tickvals=[0.05, 0.1, 0.5, 1, 5, 10, 50],
                      ticktext=["$0.05", "$0.10", "$0.50", "$1", "$5", "$10", "$50"])
 else:
     fig.update_yaxes(type="linear", tickprefix="$")
-fig.update_traces(line_color="#4c9be8")
-
-# events markers
-events = load("events.csv", "event_date")
-in_range = events["event_date"].between(
-    s["release_date"].min(), s["release_date"].max())
-events = events[in_range].sort_values("event_date")
-
-KEEP = ['E003', 'E008', 'E014', 'E019']
-events = events[events["event_id"].isin(KEEP)]
-
-for _, e in events.head(6).iterrows():
-    fig.add_shape(type="line", x0=e["event_date"], x1=e["event_date"],
-                  y0=0, y1=1, xref="x", yref="paper",
-                  line=dict(dash="dot", width=1, color="gray"))
-    fig.add_annotation(x=e["event_date"], y=1, yref="paper", text=e["event_name"],
-                       showarrow=False, textangle=-90, yanchor="top")
-
-# endpoints markers
-ends = pd.DataFrame([first, last])
-fig.add_trace(go.Scatter(
-    x=ends["release_date"], y=ends["price"], mode="markers+text",
-    text=[f"{r.model_name}: ${r.price:g}" for r in ends.itertuples()],
-    textposition=["top right", "bottom left"],
-    marker=dict(size=9, color="#ffb454"), showlegend=False))
-
-
-g4 = (series[(series["benchmark"] == "MMLU") &
-             (series["threshold_model"].str.strip().isin(['GPT-4-0314']))]
-      .sort_values("release_date"))
-ratio4 = g4.iloc[0]["price"] / g4.iloc[-1]["price"]
-
-
-fig.data[0].name = "GPT-3-level"
-fig.data[0].showlegend = True
-fig.add_trace(go.Scatter(
-    x=g4["release_date"], y=g4["price"], mode="lines+markers",
-    name="GPT-4-level", line=dict(color="#7bd88f"), customdata=g4[["model_name"]],
-    hovertemplate="%{customdata[0]}<br>$%{y:g} per 1M tokens<extra></extra>"))
-fig.update_layout(legend=dict(orientation="h", y=-0.12, x=0),
-                  title=f"Matching GPT-3-level MMLU got ~{round(ratio, -1):,.0f}× cheaper; "
-                  f"and GPT-4-level ~{round(ratio4, -1):,.0f}×")
-
-st.plotly_chart(fig)
-st.caption("Source: Epoch AI (https://epoch.ai/data-insights/llm-inference-price-trends?st_source=ai_overview). This shows the lowest known price at this performance level. "
-           "Epoch's data runs to February 2025; the last record low shown is "
-           f"{last['release_date']:%b %Y}. "
-           "The chart shows two series cover different windows (GPT-3-level: 2021–2024, GPT-4-level: 2023–2025)")
+fig.update_yaxes(title_text="USD per 1M tokens", automargin=True)
+fig.update_xaxes(nticks=5, tickformat="%b %Y")
+fig.update_layout(legend=dict(orientation="h", y=-0.2, x=0),
+                  margin=dict(l=10, r=10, t=20, b=70), height=450, dragmode=False)
+st.plotly_chart(fig, config={"displayModeBar": False})
+st.caption("Source: Epoch AI (https://epoch.ai/data-insights/llm-inference-price-trends). "
+           "Lowest known price at each performance level. Epoch's data runs to February 2025; "
+           f"the last GPT-3-level record low shown is {last['release_date']:%b %Y}. "
+           "The two series cover different windows (GPT-3-level: 2021–2024, GPT-4-level: 2023–2025).")
 
 
 # act 2: who adopted llms when prices fell
@@ -144,22 +142,22 @@ below_1 = int(price.loc[price["lowest_price"] < 1, "year"].min())
 ai = ov[ov["label"] == "AI"].set_index("year")["adoption_pct"]
 before, after = ai[below_1], ai[below_1 + 1]
 
+st.markdown(rf"**AI use rose from {before:.0f}% to {after:.0f}% the year after "
+            rf"GPT-3-level prices fell below \$1**")
+st.caption("Share of survey respondents reporting AI use at their organization")
+
 fig2 = px.line(ov.sort_values("year"), x="year", y="adoption_pct", color="label",
-               markers=True,
-               color_discrete_map={"AI": "#4c9be8", "GenAI": "#ffb454"},
-               title=f"AI adoption rose from {before:.0f}% to {after:.0f}% the year "
-               f"after GPT-3-level prices fell below $1",
-               labels={"adoption_pct": "Respondents reporting AI use at their organization (%)", "year": "", "label": ""})
-fig2.update_layout(legend=dict(orientation="h", y=-0.12, x=0))
-
+               markers=True, color_discrete_map={"AI": "#4c9be8", "GenAI": "#ffb454"},
+               labels={"adoption_pct": "", "year": "", "label": ""})
+fig2.update_layout(legend=dict(orientation="h", y=-0.15, x=0),
+                   margin=dict(l=10, r=10, t=30, b=60), height=400, dragmode=False)
 fig2.update_xaxes(dtick=1)
-fig2.update_yaxes(range=[0, 100], ticksuffix="%")
+fig2.update_yaxes(range=[0, 100], ticksuffix="%", automargin=True)
 fig2.add_vline(x=below_1, line_dash="dot", line_color="gray",
-               annotation_text="GPT-3-level price falls below $1",
-               annotation_position="top left")
+               annotation_text="GPT-3-level price below $1",
+               annotation_position="top left", annotation_font_size=11)
+st.plotly_chart(fig2, config={"displayModeBar": False})
 
-
-st.plotly_chart(fig2)
 st.caption("Sources: Stanford AI Index (adoption): https://aiindex.stanford.edu/ & Epoch AI (price): https://epoch.ai/data-insights/llm-inference-price-trends?st_source=ai_overview. The annual data shows "
            "ordering, not causation: ChatGPT launched in late 2022 and may also have "
            "driven adoption. Generative AI is measured only from 2023. "
@@ -198,11 +196,16 @@ def spread(vals, gap=4.0, iters=50):
 def fmt(v):
     return f"{v:.0f}%" if v >= 10 else f"{v:.1f}%"
 
+def wrap(name, width=12):
+    return "<br>".join(textwrap.wrap(name, width))
 
 names = list(pv.index)
 v22, v25 = list(pv[2022]), list(pv[2025])
-y22, y25 = spread(v22), spread(v25)
+y22, y25 = spread(v22, gap=7), spread(v25, gap=7)
 top22, top25 = pv[2022].idxmax(), pv[2025].idxmax()
+
+st.markdown(f"**Open models created in 2022 were {pv[2022].max():.0f}% {top22.lower()} "
+            f"by downloads; those created in 2025 are {pv[2025].max():.0f}% {top25.lower()}**")
 
 fig3 = go.Figure()
 for i, name in enumerate(names):
@@ -212,20 +215,16 @@ for i, name in enumerate(names):
         x=[2022, 2025], y=[v22[i], v25[i]], mode="lines+markers",
         line=dict(color=color, width=2.5), marker=dict(size=8), showlegend=False,
         hovertemplate=f"{name}<br>%{{y:.1f}}% of downloads<extra></extra>"))
-    fig3.add_annotation(x=2022, y=y22[i], text=f"{name} {fmt(v22[i])}", showarrow=False,
-                        xanchor="right", xshift=-8, font=dict(size=12, color=color))
-    fig3.add_annotation(x=2025, y=y25[i], text=f"{v25[i]:.0f}% {name}", showarrow=False,
-                        xanchor="left", xshift=8, font=dict(size=12, color=color))
+    fig3.add_annotation(x=2022, y=y22[i], text=f"{wrap(name)} {fmt(v22[i])}",
+                        showarrow=False, xanchor="right", xshift=-6, align="right",
+                        font=dict(size=11, color=color))
+    fig3.add_annotation(x=2025, y=y25[i], text=f"{fmt(v25[i])} {wrap(name)}",
+                        showarrow=False, xanchor="left", xshift=6, align="left",
+                        font=dict(size=11, color=color))
 
-fig3.update_layout(
-    title=dict(text=f"Open models created in 2022 were {pv[2022].max():.0f}% {top22.lower()} by downloads;"
-               f"<br>those created in 2025 are {pv[2025].max():.0f}% {top25.lower()}",
-               x=0, font=dict(size=16)),
-    margin=dict(l=190, r=190, t=100), height=520)
-fig3.update_yaxes(visible=False, range=[-8, 85])
-fig3.update_xaxes(tickvals=[2022, 2025], range=[
-                  2021.6, 2025.4], showgrid=False)
-fig3.update_yaxes(visible=False, range=[-3, 85])
+fig3.update_layout(margin=dict(l=100, r=100, t=20, b=40), height=520)
+fig3.update_yaxes(visible=False, range=[-8, 90])
+fig3.update_xaxes(tickvals=[2022, 2025], range=[2021.5, 2025.5], showgrid=False)
 st.plotly_chart(fig3)
 st.caption("Source: Hugging Face model downloads (https://huggingface.co/datasets/mmpr/open_model_evolution_data: snapshot 21 Dec 2026), grouped by the year "
            "each model was created. Cumulative downloads of open-weight models only; the 2025 "
