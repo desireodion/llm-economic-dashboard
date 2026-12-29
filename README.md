@@ -4,7 +4,7 @@
 
 An interactive data story built with Python, PostgreSQL and Streamlit. It follows three things: how much cheaper it became to reach a fixed level of model performance, how organizational AI adoption changed over the same years, and how the mix of open models people download has shifted.
 
-**Live dashboard:** **TODO: add your Streamlit link here**
+**Live dashboard:** **(https://llm-economic-dashboard-a3j3fsuqxlomm7w88sy3vz.streamlit.app)**
 
 **Act 1: The price collapse:** 
 ![Act 1: the price collapse](docs/screenshots/act1_price_collapse.png)
