@@ -151,7 +151,7 @@ The full list is in the dashboard's "Caveats and methodology" section and in [`d
 
 ```bash
 git clone https://github.com/desireodion/llm-economic-dashboard
-cd data-analysis-projects
+cd llm-economic-dashboard
 python -m venv .venv
 .venv\Scripts\activate          # Windows. On macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
